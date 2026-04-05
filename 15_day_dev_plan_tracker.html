@@ -1,0 +1,273 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.5rem}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.stat-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.stat-val{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.progress-bar{height:6px;background:var(--color-background-secondary);border-radius:3px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:#1D9E75;transition:width 0.4s}
+.phase-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.05em;text-transform:uppercase;margin:1.5rem 0 10px}
+.day-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:border-color 0.15s}
+.day-card:hover{border-color:var(--color-border-secondary)}
+.day-card.done{background:var(--color-background-secondary);border-color:var(--color-border-tertiary)}
+.day-card.done .day-title{color:var(--color-text-secondary)}
+.day-card.done .day-tasks{color:var(--color-text-tertiary)}
+.day-card.today{border:2px solid #1D9E75}
+.check{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--color-border-secondary);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:transparent;transition:all 0.2s}
+.day-card.done .check{background:#1D9E75;border-color:#1D9E75}
+.day-card.today .check{border-color:#1D9E75}
+.day-num{font-size:11px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:2px}
+.day-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.day-tasks{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.badge{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px;margin-top:6px}
+.b-setup{background:#E1F5EE;color:#085041}
+.b-auth{background:#EEEDFE;color:#3C3489}
+.b-backend{background:#E6F1FB;color:#0C447C}
+.b-ai{background:#FAEEDA;color:#633806}
+.b-rt{background:#FBEAF0;color:#72243E}
+.b-ext{background:#EAF3DE;color:#27500A}
+.b-deploy{background:#F1EFE8;color:#444441}
+.day-right{flex:1;min-width:0}
+.tip{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px;margin-top:1.5rem;font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.tip span{font-weight:500;color:var(--color-text-primary)}
+</style>
+
+<div class="wrap">
+
+<div class="meta">
+  <div class="stat"><div class="stat-label">Total days</div><div class="stat-val" id="total-days">15</div></div>
+  <div class="stat"><div class="stat-label">Completed</div><div class="stat-val" id="done-count">0</div></div>
+  <div class="stat"><div class="stat-label">Remaining</div><div class="stat-val" id="rem-count">15</div></div>
+  <div class="stat"><div class="stat-label">Progress</div><div class="stat-val" id="pct">0%</div><div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%"></div></div></div>
+</div>
+
+<div class="phase-title">Phase 1 — Foundation (Day 1–3)</div>
+
+<div class="day-card" data-day="1" onclick="toggle(1)">
+  <div class="check" id="chk1"></div>
+  <div class="day-right">
+    <div class="day-num">Day 1 — 6 Apr</div>
+    <div class="day-title">Project setup + Firebase init</div>
+    <div class="day-tasks">Next.js 14 create, Node.js + Express boilerplate, Firebase project create, Admin SDK init, .env setup, folder structure as per BRD, health check endpoint, deploy skeleton to Vercel + Render</div>
+    <span class="badge b-setup">setup</span>
+  </div>
+</div>
+
+<div class="day-card" data-day="2" onclick="toggle(2)">
+  <div class="check" id="chk2"></div>
+  <div class="day-right">
+    <div class="day-num">Day 2 — 7 Apr</div>
+    <div class="day-title">Auth — backend</div>
+    <div class="day-tasks">verifyFirebaseToken middleware, POST /auth/register (create user doc in Firestore), GET /auth/me, PATCH /auth/me preferences, Zod validation on all routes, error handler middleware</div>
+    <span class="badge b-auth">auth</span>
+  </div>
+</div>
+
+<div class="day-card" data-day="3" onclick="toggle(3)">
+  <div class="check" id="chk3"></div>
+  <div class="day-right">
+    <div class="day-num">Day 3 — 8 Apr</div>
+    <div class="day-title">Auth — frontend + Firestore rules</div>
+    <div class="day-tasks">Firebase Auth Google login in Next.js, ID token attach to all API calls, onboarding screen (currency + preferences), Firestore security rules for users collection, test full login flow end-to-end</div>
+    <span class="badge b-auth">auth</span>
+  </div>
+</div>
+
+<div class="phase-title">Phase 2 — Core Trip CRUD (Day 4–6)</div>
+
+<div class="day-card" data-day="4" onclick="toggle(4)">
+  <div class="check" id="chk4"></div>
+  <div class="day-right">
+    <div class="day-num">Day 4 — 9 Apr</div>
+    <div class="day-title">Trip CRUD — backend</div>
+    <div class="day-tasks">POST /trips, GET /trips, GET /trips/:id, PATCH /trips/:id, DELETE /trips/:id — all with memberUID scope check, adminUID guard, Zod validation, Firestore reads/writes</div>
+    <span class="badge b-backend">backend</span>
+  </div>
+</div>
+
+<div class="day-card" data-day="5" onclick="toggle(5)">
+  <div class="check" id="chk5"></div>
+  <div class="day-right">
+    <div class="day-num">Day 5 — 10 Apr</div>
+    <div class="day-title">Trip CRUD — frontend + invite system</div>
+    <div class="day-tasks">Trip dashboard page, create trip form, trip detail page, POST /trips/:id/invite, POST /trips/:id/join, invites collection + expiry logic, member list UI</div>
+    <span class="badge b-backend">backend</span>
+  </div>
+</div>
+
+<div class="day-card" data-day="6" onclick="toggle(6)">
+  <div class="check" id="chk6"></div>
+  <div class="day-right">
+    <div class="day-num">Day 6 — 11 Apr</div>
+    <div class="day-title">Itinerary CRUD (manual)</div>
+    <div class="day-tasks">GET/PUT/PATCH /itinerary routes, day document schema in Firestore, activity object validation, itinerary UI — day cards, add/edit/delete activity, works fully before AI is added</div>
+    <span class="badge b-backend">backend</span>
+  </div>
+</div>
+
+<div class="phase-title">Phase 3 — AI Features (Day 7–9)</div>
+
+<div class="day-card" data-day="7" onclick="toggle(7)">
+  <div class="check" id="chk7"></div>
+  <div class="day-right">
+    <div class="day-num">Day 7 — 12 Apr</div>
+    <div class="day-title">Gemini setup + AI itinerary</div>
+    <div class="day-tasks">@google/generative-ai install, Gemini client service, POST /ai/itinerary with streaming, prompt engineering for JSON output, schema validation before Firestore write, rate limiter middleware (20 req/min), frontend streaming UI</div>
+    <span class="badge b-ai">AI</span>
+  </div>
+</div>
+
+<div class="day-card" data-day="8" onclick="toggle(8)">
+  <div class="check" id="chk8"></div>
+  <div class="day-right">
+    <div class="day-num">Day 8 — 13 Apr</div>
+    <div class="day-title">AI packing list + AI chat</div>
+    <div class="day-tasks">POST /ai/packing-list, POST /ai/chat (inject trip context in system prompt, full conversation history), trip-aware chat UI with message history, packing list UI with check-off</div>
+    <span class="badge b-ai">AI</span>
+  </div>
+</div>
+
+<div class="day-card" data-day="9" onclick="toggle(9)">
+  <div class="check" id="chk9"></div>
+  <div class="day-right">
+    <div class="day-num">Day 9 — 14 Apr</div>
+    <div class="day-title">External APIs — weather + maps + photos</div>
+    <div class="day-tasks">GET /external/weather (OpenWeatherMap), GET /external/geocode (Nominatim), GET /external/photos (Unsplash), Leaflet.js map integration in Next.js, 24hr Firestore cache for geocode + photos</div>
+    <span class="badge b-ext">ext api</span>
+  </div>
+</div>
+
+<div class="phase-title">Phase 4 — Real-time + Expenses (Day 10–12)</div>
+
+<div class="day-card" data-day="10" onclick="toggle(10)">
+  <div class="check" id="chk10"></div>
+  <div class="day-right">
+    <div class="day-num">Day 10 — 15 Apr</div>
+    <div class="day-title">Socket.io + group chat</div>
+    <div class="day-tasks">Socket.io install + setup, room logic (tripId = room), join_trip auth verification, send_message → save Firestore → broadcast, typing indicator, new_member event, chat UI with paginated history</div>
+    <span class="badge b-rt">realtime</span>
+  </div>
+</div>
+
+<div class="day-card" data-day="11" onclick="toggle(11)">
+  <div class="check" id="chk11"></div>
+  <div class="day-right">
+    <div class="day-num">Day 11 — 16 Apr</div>
+    <div class="day-title">Expense tracker — full</div>
+    <div class="day-tasks">Full expense CRUD routes, GET /external/currency (ExchangeRate API), amountInBase auto-convert on POST, settlement algorithm (who owes whom), GET /expenses/summary, expense_added Socket broadcast, Firestore onSnapshot listener on client</div>
+    <span class="badge b-rt">realtime</span><span class="badge b-ext" style="margin-left:4px">ext api</span>
+  </div>
+</div>
+
+<div class="day-card" data-day="12" onclick="toggle(12)">
+  <div class="check" id="chk12"></div>
+  <div class="day-right">
+    <div class="day-num">Day 12 — 17 Apr</div>
+    <div class="day-title">Realtime itinerary sync + weather alerts</div>
+    <div class="day-tasks">itinerary_updated Socket event on every PATCH, client re-fetch on event, Firestore onSnapshot on trip document, weather alert cron (check every 3hrs, emit weather_alert if storm/rain), alert UI toast on client</div>
+    <span class="badge b-rt">realtime</span>
+  </div>
+</div>
+
+<div class="phase-title">Phase 5 — Memories + Post-trip + Hardening (Day 13–15)</div>
+
+<div class="day-card" data-day="13" onclick="toggle(13)">
+  <div class="check" id="chk13"></div>
+  <div class="day-right">
+    <div class="day-num">Day 13 — 18 Apr</div>
+    <div class="day-title">Memories — photo journal</div>
+    <div class="day-tasks">Firebase Storage upload from backend, memories CRUD routes, POST /ai/caption (Gemini Vision base64), async caption generation after upload, memories grid UI, location tag from Nominatim</div>
+    <span class="badge b-ai">AI</span>
+  </div>
+</div>
+
+<div class="day-card" data-day="14" onclick="toggle(14)">
+  <div class="check" id="chk14"></div>
+  <div class="day-right">
+    <div class="day-num">Day 14 — 19 Apr</div>
+    <div class="day-title">AI trip summary + expense report</div>
+    <div class="day-tasks">POST /ai/trip-summary (fetch full trip context → Gemini prose), expense PDF report (category-wise + settlement), post-trip screen with summary + stats, trip status → completed flow</div>
+    <span class="badge b-ai">AI</span>
+  </div>
+</div>
+
+<div class="day-card" data-day="15" onclick="toggle(15)">
+  <div class="check" id="chk15"></div>
+  <div class="day-right">
+    <div class="day-num">Day 15 — 20 Apr</div>
+    <div class="day-title">Security, testing + final deploy</div>
+    <div class="day-tasks">Firestore security rules — all collections, CORS lockdown to Vercel domain, input sanitisation audit, error handling review, env vars audit, Render + Vercel production deploy, smoke test all flows end-to-end</div>
+    <span class="badge b-deploy">deploy</span>
+  </div>
+</div>
+
+<div class="tip"><span>Yaad rakhna:</span> Roz sirf us din ka kaam. Agar kuch chhoot jaye toh agle din ke shuru mein 15 min mein finish karo — naya kaam mat shuru karo. Kisi din zyada time mile toh buffer ke liye chhod do, aage mat badhna.</div>
+
+<div style="margin-top:1rem;display:flex;gap:8px;flex-wrap:wrap">
+  <button onclick="sendPrompt('Aaj Day 1 ka kaam shuru karna hai — Next.js aur Node.js project setup ka pura code aur folder structure bana do')">Day 1 ka code chahiye ↗</button>
+  <button onclick="resetAll()" style="font-size:12px">Reset progress</button>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'travel_plan_done_days';
+let done = new Set();
+
+function load() {
+  try {
+    const r = localStorage.getItem(STORAGE_KEY);
+    if (r) done = new Set(JSON.parse(r));
+  } catch(e) {}
+}
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...done])); } catch(e) {}
+}
+
+function toggle(day) {
+  if (done.has(day)) done.delete(day);
+  else done.add(day);
+  save();
+  render();
+}
+
+function resetAll() {
+  done = new Set();
+  save();
+  render();
+}
+
+function render() {
+  const total = 15;
+  const doneCount = done.size;
+  document.getElementById('done-count').textContent = doneCount;
+  document.getElementById('rem-count').textContent = total - doneCount;
+  const pct = Math.round((doneCount / total) * 100);
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('pbar').style.width = pct + '%';
+
+  for (let i = 1; i <= total; i++) {
+    const card = document.querySelector('[data-day="' + i + '"]');
+    const chk = document.getElementById('chk' + i);
+    if (!card || !chk) continue;
+    if (done.has(i)) {
+      card.classList.add('done');
+      card.classList.remove('today');
+      chk.textContent = '✓';
+    } else {
+      card.classList.remove('done');
+      chk.textContent = '';
+      const firstUndone = [...Array(total)].map((_,j)=>j+1).find(d=>!done.has(d));
+      if (i === firstUndone) card.classList.add('today');
+      else card.classList.remove('today');
+    }
+  }
+}
+
+load();
+render();
+</script>
